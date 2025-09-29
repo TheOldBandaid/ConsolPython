@@ -1,0 +1,7 @@
+# проверка пропуска коммента
+ls
+ls -a 
+cd /evil/dog
+cd /cute
+ываыа
+exit

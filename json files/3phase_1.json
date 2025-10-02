@@ -1,7 +1,7 @@
 {
     "name": "jason",
     "structure": {
-        "todd":{
+        "todd.txt":{
             "type": "file",
             "content": "CtCW0LjQt9C90Ywg0LvQuNGI0Ywg0LjQs9GA0LAsINCR0Y3RgtC80Y3QvS4uLgo="
         }

@@ -1,0 +1,9 @@
+cd "D:\ikbo-20-24\2\configuration\task1\consol"
+py main.py --vfs 3phase_2.json
+vfs-info
+cd /batman
+ls
+# комментарий
+неизвестная команда
+vfs-info
+exit

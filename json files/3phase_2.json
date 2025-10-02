@@ -1,0 +1,17 @@
+{
+    "name": "batman",
+    "structure": {
+        "robin.txt": {
+            "type": "file",
+            "content": "CtCi0Ysg0L3QuNC60L7Qs9C00LAg0L3QtSDRg9C30L3QsNC10YjRjCwg0YPQvNC10LXRiNGMINC70Lgg0YLRiyDQu9C10YLQsNGC0YwsINC/0L7QutCwINC90LUg0YDQuNGB0LrQvdGR0YjRjCDRg9C/0LDRgdGC0Yw="
+        },
+        "jocker.txt": {
+            "type": "file",
+            "content": "CtCQ0YXQsNCQ0KXQpdCw0YXQpdCw0YXQsNGF"
+        },
+        "catwomen.txt": {
+            "type": "file",
+            "content": "CtCj0LzQtdC70YvQtSDQu9C20LXRhtGLINCy0YHQtdCz0LTQsCDQs9C+0LLQvtGA0Y/RgiDQv9GA0LDQstC00YM="
+        }
+    }
+}

@@ -1,0 +1,43 @@
+{
+    "name": "Fool",
+    "structure": {
+        "daughters": {
+            "quinns": {
+                "britain": {
+                    "goneril.txt": {
+                        "type": "file", 
+                        "content": "CkRpZCBteSBmYXRoZXIgc3RyaWtlIG15IGdlbnRsZW1hbiBmb3IgY2hpZGluZyBvZiBoaXMgZm9vbD8K"
+                    },
+                    "regan.txt": {
+                        "type": "file",
+                        "content": "CkZvciBoaXMgcGFydGljdWxhciwgSSdsbCByZWNlaXZlIGhpbSBnbGFkbHksIEJ1dCBub3Qgb25lIGZvbGxvd2VyLgo="
+                    }
+                },
+                "france": {
+                    "cordelia.zip": {
+                        "type": "file",
+                        "content": "ClRpbWUgc2hhbGwgdW5mb2xkIHdoYXQgcGxhaXRlZCBjdW5uaW5nIGhpZGVzOgo="
+                    }
+                }
+            }
+        },
+        "king": {
+            "lear.conf": {
+                "type": "file",
+                "content": "CkJlY2F1c2UgdGhleSBhcmUgbm90IGVpZ2h0Pwo="
+            }
+        },
+        "friend": {
+            "log": {
+                "kent.log": {
+                    "type": "file", 
+                    "content": "CldoZXJlIGxlYXJuZWQgeW91IHRoaXMsIGZvb2w/Cg=="
+                }
+            }
+        },
+        "fool.txt": {
+            "type": "file",
+            "content": "CkRvc3QgdGhvdSBrbm93IHRoZSBkaWZmZXJlbmNlLCBteSBib3ksIGJldHdlZW4gYSBiaXR0ZXIgZm9vbCBhbmQgYSBzd2VldCBmb29sPwo="
+        }
+    }
+}

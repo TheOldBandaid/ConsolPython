@@ -1,0 +1,18 @@
+vfs-info
+# проверка пропуска комментария
+ls
+ls /king
+cd daughters/quinns
+cd regan
+ls
+cd /
+cd king/lear
+cd /friend
+ls
+cd kent
+ls
+cd /
+cd fool.txt
+ls
+cd /
+vfs-info

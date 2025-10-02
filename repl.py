@@ -10,22 +10,6 @@ class REPL:
         self.invoker = CommandInvoker(self.config)
         self.running = True
     
-    def load_vfs(self):
-        """Загрузка VFS из файла - теперь всегда успешна, так как файл проверен"""
-        if not self.config.vfs_path:
-            print("VFS путь не указан")
-            return False
-            
-        try:
-            print(f"VFS загружен из {self.config.vfs_path}")      
-            with open(self.config.vfs_path, 'r', encoding='utf-8') as f:
-                vfs_content = f.read()
-                print(f"Прочитано {len(vfs_content)} байт из VFS файла")
-            return True
-        except Exception as e:
-            print(f"Ошибка загрузки VFS: {e}")
-            return False
-    
     def run_script(self, script_path):
         try:
             with open(script_path, 'r', encoding='utf-8') as file:
@@ -48,7 +32,7 @@ class REPL:
                 if command is None:
                     continue
                 
-                should_exit = self.invoker.execute_command(command, args)
+                should_exit = self.invoker.execute_command(command, args, self.config.vfs)
                 
                 if should_exit:
                     print("Завершение работы по команде exit в скрипте")
@@ -66,9 +50,6 @@ class REPL:
         if not self.config.parse_arguments():
             print("Не удалось инициализировать конфигурацию")
             return
-        
-        if self.config.vfs_path:
-            self.load_vfs()
         
         print("Эмулятор командной строки UNIX-подобной ОС")
         print("Доступные команды:", ", ".join(self.invoker.get_available_commands()))
@@ -88,7 +69,7 @@ class REPL:
                 if command is None:
                     continue
                 
-                should_exit = self.invoker.execute_command(command, args)
+                should_exit = self.invoker.execute_command(command, args, self.config.vfs)
                 
                 if should_exit:
                     self.running = False

@@ -1,0 +1,81 @@
+# Стартовый скрипт для тестирования команд 4 этапа
+# Тестирование информации о VFS
+vfs-info
+
+# Тестирование команды ls
+ls
+ls /
+ls /daughters
+
+# Тестирование команды cd
+cd daughters
+pwd
+ls
+cd quinns
+pwd
+ls
+cd britain
+pwd
+ls
+
+# Тестирование команды cat
+cat goneril.txt
+cat regan.txt
+cd ../france
+cat cordelia.zip
+
+# Тестирование команды tree
+tree
+cd /
+tree
+tree daughters
+
+# Тестирование команды pwd
+pwd
+cd king
+pwd
+cd ../friend/log
+pwd
+
+# Тестирование команды uniq (создадим временный файл для демонстрации)
+cd /
+cat fool.txt
+
+# Тестирование обработки ошибок
+# Неизвестная команда
+unknown_command
+
+# Несуществующий путь
+cd /haghjakhgg
+ls ksdfjlksa
+
+# Попытка перейти в файл
+cd /fool.txt
+
+# Попытка прочитать несуществующий файл
+cat /ljv;s.txt
+
+# Пустая команда
+
+
+# Комментарий в середине скрипта
+cd /
+pwd
+
+# Тестирование относительных путей
+cd daughters/quinns
+pwd
+cd ../..
+pwd
+cd ./king
+pwd
+cd ..
+cd friend/./log
+pwd
+
+# Финальная информация о системе
+vfs-info
+tree
+
+# Завершение работы
+exit

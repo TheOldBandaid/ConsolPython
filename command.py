@@ -151,6 +151,43 @@ class VfsInfoCommand(Command):
     def __str__(self):
         return "vfs-info - информация о виртуальной файловой системе"
 
+class RmCommand(Command):
+    def execute(self, args, vfs=None):
+        try:
+            if vfs and args:
+                path = args[0]
+                success = vfs.remove_node(path)
+                if not success:
+                    print(f"Не удалось удалить: {path}")
+            else:
+                print("Использование: rm <путь>")
+            return False
+        except Exception as e:
+            print(f"Ошибка выполнения rm: {e}")
+            return False
+    
+    def __str__(self):
+        return "rm <путь> - удаление файла или директории"
+
+class MvCommand(Command):
+    def execute(self, args, vfs=None):
+        try:
+            if vfs and len(args) == 2:
+                source = args[0]
+                destination = args[1]
+                success = vfs.move_node(source, destination)
+                if not success:
+                    print(f"Не удалось переместить {source} в {destination}")
+            else:
+                print("Использование: mv <источник> <назначение>")
+            return False
+        except Exception as e:
+            print(f"Ошибка выполнения mv: {e}")
+            return False
+    
+    def __str__(self):
+        return "mv <источник> <назначение> - перемещение/переименование файла или директории"
+
 class CommandInvoker:
     def __init__(self, config=None):
         self.commands = {
@@ -161,6 +198,8 @@ class CommandInvoker:
             'cat': CatCommand(),
             'tree': TreeCommand(),
             'uniq': UniqCommand(),
+            'rm': RmCommand(),
+            'mv': MvCommand(),
         }
         if config:
             self.commands['vfs-info'] = VfsInfoCommand(config)

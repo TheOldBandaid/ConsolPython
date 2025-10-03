@@ -1,0 +1,117 @@
+# Стартовый скрипт для тестирования команд 5 этапа
+# Тестирование всех реализованных команд эмулятора
+
+vfs-info
+
+# Тестирование команды ls
+ls
+ls /
+ls /daughters
+
+# Тестирование команды cd
+cd daughters
+pwd
+ls
+cd quinns
+pwd
+ls
+cd britain
+pwd
+ls
+
+# Тестирование команды cat
+cat goneril.txt
+cat regan.txt
+cd ../france
+cat cordelia.zip
+
+# Тестирование команды tree
+tree
+cd /
+tree
+tree daughters
+
+# Тестирование команды pwd
+pwd
+cd king
+pwd
+cd ../friend/log
+pwd
+
+# Тестирование команды uniq (создадим временный файл для демонстрации)
+cd /
+cat fool.txt
+
+
+# Тестирование команды rm 
+rm test1.txt
+ls
+rm fool.txt
+tree
+
+# Тестирование команды mv 
+mv king/lear.conf king/leon.conf
+ls king
+mv friend/log/kent.log friend/kent_backup.log
+tree friend
+
+
+# Перемещение директории
+mv test_dir daughters/new_test
+tree daughters
+
+
+# Тестирование обработки ошибок
+# Неизвестная команда
+unknown_command
+
+# Несуществующий путь
+cd /haghjakhgg
+ls ksdfjlksa
+
+# Попытка перейти в файл
+cd /fool.txt
+
+# Попытка прочитать несуществующий файл
+cat /ljv;s.txt
+
+# Пустая команда
+
+
+# Комментарий в середине скрипта
+cd /
+pwd
+
+# Попытка перейти в файл как в директорию  
+cd king/leon.conf
+
+# Тестирование относительных путей
+cd daughters/quinns
+pwd
+cd ../..
+pwd
+cd ./king
+pwd
+cd ..
+cd friend/./log
+pwd
+
+
+# Неправильное использование команд
+cat
+uniq
+rm
+mv
+
+# Попытка удалить несуществующий файл
+rm nhdfkdaj
+
+# Попытка переместить несуществующий файл
+mv hJKkcX jkcZJljkc
+
+# Финальная информация о системе
+vfs-info
+tree
+
+# Завершение работы
+exit

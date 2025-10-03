@@ -153,7 +153,6 @@ class VFS:
             return None
     
     def tree(self, path=None, level=0, prefix=""):
-        """Рекурсивный вывод дерева каталогов"""
         try:
             target_dir = self.current_dir
             if path:
@@ -183,3 +182,75 @@ class VFS:
             return "\n".join(result) if level == 0 else result
         except Exception as e:
             return f"Ошибка при выполнении tree: {e}"
+    
+
+    def remove_node(self, path):
+        try:
+            node = self.find_node(path)
+            if not node:
+                print(f"Ошибка: '{path}' не найден")
+                return False
+            
+            if node == self.root:
+                print("Ошибка: нельзя удалить корневую директорию")
+                return False
+            
+            if node == self.current_dir:
+                print("Ошибка: нельзя удалить текущую директорию")
+                return False
+            
+            parent = node.parent
+            if parent and node.name in parent.children:
+                del parent.children[node.name]
+                return True
+            else:
+                print(f"Ошибка: не удалось удалить '{path}'")
+                return False
+                
+        except Exception as e:
+            print(f"Ошибка при удалении: {e}")
+            return False
+    
+    def move_node(self, source_path, destination_path):
+        try:
+            source_node = self.find_node(source_path)
+            if not source_node:
+                print(f"Ошибка: источник '{source_path}' не найден")
+                return False
+            
+            if source_node == self.root:
+                print("Ошибка: нельзя переместить корневую директорию")
+                return False
+            
+            if destination_path.endswith('/'):
+                destination_path = destination_path[:-1]
+            
+            dest_parts = destination_path.split('/')
+            new_name = dest_parts[-1]
+            dest_parent_path = '/'.join(dest_parts[:-1]) if len(dest_parts) > 1 else ""
+            
+            dest_parent = self.find_node(dest_parent_path) if dest_parent_path else self.current_dir
+            if not dest_parent:
+                print(f"Ошибка: целевая директория '{dest_parent_path}' не найдена")
+                return False
+            
+            if dest_parent.is_file:
+                print(f"Ошибка: '{dest_parent_path}' является файлом")
+                return False
+            
+            if new_name in dest_parent.children:
+                print(f"Ошибка: '{new_name}' уже существует в целевой директории")
+                return False
+            
+            old_parent = source_node.parent
+            if old_parent and source_node.name in old_parent.children:
+                del old_parent.children[source_node.name]
+            
+            source_node.name = new_name
+            dest_parent.add_child(source_node)
+            
+            return True
+            
+        except Exception as e:
+            print(f"Ошибка при перемещении: {e}")
+            return False

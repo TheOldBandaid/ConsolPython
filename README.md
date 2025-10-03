@@ -260,3 +260,89 @@ Did my father strike my gentleman for chiding of his fool?
 Ошибка: неизвестная команда 'exir'
 ```
 
+## 5 этап
+## Функциональность
+```bash
+Цель: поддержать более сложные команды, изменяющие состояние VFS, при этом модификации должны осуществляться только в памяти.
+```
+
+### Реализованные команды
+- **`rm`** - удаление файлов и директорий в виртуальной файловой системе (VFS)
+- **`mv`** - перемещение или переименование файлов и директорий в VFS
+
+### Особенности реализаци
+1. **In-Memory операции**: Все модификации VFS выполняются исключительно в памяти, исходные JSON-файлы остаются неизменными
+2. **Полнофункциональная VFS**: Поддержка сложной иерархической структуры файловой системы с несколькими уровнями вложенности
+3. **Обработка ошибок**: Комплексная валидация операций с информативными сообщениями об ошибках
+4. **Интеграция с предыдущими этапами**: Новые команды rm и mv полностью интегрированы с существующей функциональностью
+5. **Тестирование**: Созданы тестовые скрипты для проверки всех режимов работы новых команд, включая обработку ошибок и работу с различными конфигурациями VFS
+
+### Примеры использования
+
+#### Сложная VFS с операциями удаления и перемещения
+```bash
+PS D:\project> py main.py --vfs "json files/3phase_3.json"
+=== Конфигурация эмулятора ===
+VFS путь: json files/3phase_3.json
+Скрипт: None
+VFS 'Fool' успешно загружена из json files/3phase_3.json
+VFS файл 'json files/3phase_3.json' найден
+==============================
+Эмулятор командной строки UNIX-подобной ОС
+Доступные команды: exit, ls, cd, pwd, cat, tree, uniq, rm, mv, vfs-info
+--------------------------------------------------
+01@LAPTOP-UCOSIGCU:/$ tree
+/
+├── daughters
+│   └── quinns
+│       ├── britain
+│       │   ├── goneril.txt
+│       │   └── regan.txt
+│       └── france
+│           └── cordelia.zip
+├── fool.txt
+├── friend
+│   └── log
+│       └── kent.log
+└── king
+    └── lear.conf
+
+01@LAPTOP-UCOSIGCU:/$ rm fool.txt
+01@LAPTOP-UCOSIGCU:/$ tree
+/
+├── daughters
+│   └── quinns
+│       ├── britain
+│       │   ├── goneril.txt
+│       │   └── regan.txt
+│       └── france
+│           └── cordelia.zip
+├── friend
+│   └── log
+│       └── kent.log
+└── king
+    └── lear.conf
+
+01@LAPTOP-UCOSIGCU:/$ mv king/lear.conf king/leon.conf
+01@LAPTOP-UCOSIGCU:/$ tree
+/
+├── daughters
+│   └── quinns
+│       ├── britain
+│       │   ├── goneril.txt
+│       │   └── regan.txt
+│       └── france
+│           └── cordelia.zip
+├── friend
+│   └── log
+│       └── kent.log
+└── king
+    └── leon.conf
+
+01@LAPTOP-UCOSIGCU:/$ vfs-info
+VFS информация:
+  Имя: Fool
+  Путь: json files/3phase_3.json
+  Размер файла: 1501 байт
+  Текущая директория: /
+```
